@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Viajes360 | Consultas y Reservaciones</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <div class="hero__content container">
+        <p class="tag">Planifica tu próxima aventura</p>
+        <h1>Consultas y reservación de viajes</h1>
+        <p class="subtitle">
+          Busca destinos, compara opciones y confirma tu reservación en pocos pasos.
+        </p>
+      </div>
+    </header>
+
+    <main class="container layout">
+      <section class="card" aria-labelledby="consulta-title">
+        <h2 id="consulta-title">Consulta de viajes</h2>
+        <form id="search-form" class="form-grid" novalidate>
+          <label>
+            Origen
+            <input type="text" id="origen" placeholder="Ej. Ciudad de México" required />
+          </label>
+
+          <label>
+            Destino
+            <input type="text" id="destino" placeholder="Ej. Cancún" required />
+          </label>
+
+          <label>
+            Fecha de salida
+            <input type="date" id="salida" required />
+          </label>
+
+          <label>
+            Fecha de regreso
+            <input type="date" id="regreso" />
+          </label>
+
+          <label>
+            Personas
+            <input type="number" id="personas" min="1" value="1" required />
+          </label>
+
+          <label>
+            Presupuesto máximo (USD)
+            <input type="number" id="presupuesto" min="100" step="50" placeholder="Opcional" />
+          </label>
+
+          <button type="submit" class="btn">Buscar opciones</button>
+        </form>
+
+        <p id="search-feedback" class="feedback" role="status" aria-live="polite"></p>
+        <div id="results" class="results" aria-live="polite"></div>
+      </section>
+
+      <section class="card" aria-labelledby="reservacion-title">
+        <h2 id="reservacion-title">Reservación de viaje</h2>
+        <form id="booking-form" class="form-grid" novalidate>
+          <label>
+            Nombre completo
+            <input type="text" id="nombre" placeholder="Tu nombre" required />
+          </label>
+
+          <label>
+            Correo electrónico
+            <input type="email" id="email" placeholder="correo@ejemplo.com" required />
+          </label>
+
+          <label>
+            Teléfono
+            <input type="tel" id="telefono" placeholder="+52 555 123 4567" required />
+          </label>
+
+          <label>
+            Paquete seleccionado
+            <select id="paquete" required>
+              <option value="">Selecciona una opción</option>
+            </select>
+          </label>
+
+          <label>
+            Tipo de viaje
+            <select id="tipo" required>
+              <option value="">Selecciona...</option>
+              <option>Solo transporte</option>
+              <option>Vuelo + hotel</option>
+              <option>Todo incluido</option>
+            </select>
+          </label>
+
+          <label>
+            Comentarios adicionales
+            <textarea id="comentarios" rows="3" placeholder="Preferencias de vuelo, hotel o actividades"></textarea>
+          </label>
+
+          <button type="submit" class="btn btn--accent">Confirmar reservación</button>
+        </form>
+
+        <p id="booking-feedback" class="feedback" role="status" aria-live="polite"></p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <p>Viajes360 · Demo de consultas y reservaciones de viajes.</p>
+      </div>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
